@@ -1,0 +1,3509 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MAISON ÉCLAT — Créations &amp; Événements</title>
+    <meta
+      name="description"
+      content="Maison de haute pâtisserie et traiteur événementiel sur-mesure à Lyon. Configurateur de créations signatures et commande rapide via WhatsApp."
+    />
+    <meta property="og:title" content="MAISON ÉCLAT — Créations &amp; Événements" />
+    <meta
+      property="og:description"
+      content="Haute pâtisserie contemporaine et buffets cocktails événementiels à Lyon. Composez votre création et finalisez votre demande en quelques secondes."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* =====================================================================
+         MAISON ÉCLAT — Design System & Dynamic Theme Engine
+         Canvas: #0E0D0C (Studio Noir) | Dynamic accents: Gold, Rose, Sage
+         ===================================================================== */
+      :root {
+        --bg: #0e0d0c;
+        --bg-elevated: #151412;
+        --bg-panel: #1a1816;
+        --bg-glass: rgba(14, 13, 12, 0.72);
+        --bg-glass-strong: rgba(20, 18, 16, 0.9);
+        --text: #f5f2ec;
+        --text-soft: rgba(245, 242, 236, 0.74);
+        --text-muted: rgba(245, 242, 236, 0.52);
+        --hairline: rgba(245, 242, 236, 0.1);
+        --hairline-strong: rgba(245, 242, 236, 0.2);
+
+        /* Dynamic creation accent — switches smoothly via JS */
+        --accent: #d4af37;
+        --accent-rgb: 212, 175, 55;
+        --accent-ink: #0e0d0c;
+
+        /* Semantic warning (48h rule) */
+        --warn: #e5a95e;
+        --warn-bg: rgba(229, 169, 94, 0.1);
+        --warn-border: rgba(229, 169, 94, 0.34);
+
+        /* Typography */
+        --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+        /* Motion */
+        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        --ease-theme: cubic-bezier(0.22, 1, 0.36, 1);
+
+        /* Layout */
+        --container: 1200px;
+        --header-h: 68px;
+        --bar-h: 68px;
+        --radius-sm: 8px;
+        --radius-md: 14px;
+        --radius-lg: 20px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        overflow-x: hidden;
+        padding-bottom: calc(var(--bar-h) + 20px);
+        letter-spacing: 0.01em;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+      }
+
+      button,
+      input,
+      a {
+        font-family: inherit;
+        color: inherit;
+      }
+
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .tabular {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .wrap {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      /* Dynamic studio halo canvas fixed softly behind hero & page */
+      .studio-halo {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(
+            62vw 52vw at 52% 28%,
+            rgba(var(--accent-rgb), 0.14) 0%,
+            rgba(var(--accent-rgb), 0.04) 42%,
+            transparent 72%
+          ),
+          radial-gradient(
+            48vw 38vw at 18% 72%,
+            rgba(var(--accent-rgb), 0.06) 0%,
+            transparent 65%
+          );
+        transition: background 950ms var(--ease-theme);
+      }
+
+      .studio-grain {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.028;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+
+      main,
+      header,
+      footer {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* =====================================================================
+         Top Navigation Bar (Strict 3-Zone Contract)
+         ===================================================================== */
+      .site-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: var(--header-h);
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        border-bottom: 1px solid transparent;
+        transition:
+          background 260ms var(--ease-out),
+          border-color 260ms var(--ease-out),
+          backdrop-filter 260ms var(--ease-out);
+      }
+
+      .site-header.scrolled {
+        background: var(--bg-glass);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom-color: var(--hairline);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 28px;
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        color: var(--text);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+
+      .nav-links a {
+        position: relative;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-soft);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 6px 0;
+        transition: color 180ms var(--ease-out);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 2px;
+        height: 1px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition:
+          transform 220ms var(--ease-out),
+          background 700ms var(--ease-theme);
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--text);
+      }
+
+      .nav-links a:hover::after,
+      .nav-links a.active::after {
+        transform: scaleX(1);
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 40px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 0.85rem;
+        font-weight: 600;
+        letter-spacing: 0.015em;
+        cursor: pointer;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition:
+          transform 160ms var(--ease-out),
+          background 300ms var(--ease-out),
+          border-color 220ms var(--ease-out),
+          color 220ms var(--ease-out);
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: var(--accent-ink);
+        transition:
+          transform 160ms var(--ease-out),
+          background 600ms var(--ease-theme),
+          filter 180ms var(--ease-out);
+      }
+
+      .btn-primary:hover {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border-color: var(--hairline-strong);
+      }
+
+      .btn-ghost:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .menu-toggle {
+        display: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--hairline-strong);
+        background: transparent;
+        color: var(--text);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+
+      /* Mobile nav drawer */
+      .mobile-nav {
+        position: fixed;
+        inset: var(--header-h) 0 0 0;
+        z-index: 39;
+        background: rgba(14, 13, 12, 0.96);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        display: flex;
+        flex-direction: column;
+        padding: 36px 28px;
+        gap: 24px;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-10px);
+        transition:
+          opacity 240ms var(--ease-out),
+          transform 240ms var(--ease-out);
+      }
+
+      .mobile-nav.open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .mobile-nav a {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        color: var(--text);
+        text-decoration: none;
+        border-bottom: 1px solid var(--hairline);
+        padding-bottom: 16px;
+      }
+
+      /* =====================================================================
+         Hero — Full-Screen Studio Showcase (Oura × Apple × Simply Chocolate)
+         ===================================================================== */
+      .hero {
+        min-height: 100svh;
+        padding: calc(var(--header-h) + 28px) 0 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
+        align-items: center;
+        gap: 48px;
+        margin: auto 0;
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .meta-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.8125rem;
+        color: var(--text-muted);
+      }
+
+      .meta-line .accent-label {
+        color: var(--accent);
+        font-weight: 500;
+        transition: color 650ms var(--ease-theme);
+      }
+
+      .hero-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.85rem, 5.4vw, 4.9rem);
+        font-weight: 500;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        color: var(--text);
+        transition: opacity 280ms var(--ease-out);
+      }
+
+      .hero-subtitle {
+        margin: 0;
+        max-width: 44ch;
+        font-size: 1.02rem;
+        line-height: 1.62;
+        color: var(--text-soft);
+        transition: opacity 280ms var(--ease-out);
+      }
+
+      .hero-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        padding-top: 4px;
+      }
+
+      .hero-price {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--accent);
+        transition: color 650ms var(--ease-theme);
+      }
+
+      .hero-price-note {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        padding-top: 6px;
+      }
+
+      /* Central 3D Interactive Stage */
+      .stage-column {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .stage-perspective {
+        width: 100%;
+        perspective: 1400px;
+      }
+
+      .product-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-lg);
+        background: #0a0908;
+        overflow: visible;
+        transform-style: preserve-3d;
+        transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        will-change: transform;
+      }
+
+      .product-stage-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow:
+          0 40px 90px -28px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(var(--accent-rgb), 0.22);
+        transition: box-shadow 700ms var(--ease-theme);
+      }
+
+      .product-stage-glow {
+        position: absolute;
+        inset: -14%;
+        z-index: -1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle at center,
+          rgba(var(--accent-rgb), 0.3) 0%,
+          rgba(var(--accent-rgb), 0.08) 45%,
+          transparent 72%
+        );
+        filter: blur(42px);
+        transition: background 900ms var(--ease-theme);
+      }
+
+      .product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(1.02);
+        transition:
+          opacity 380ms var(--ease-out),
+          transform 700ms var(--ease-out);
+      }
+
+      .product-img.is-swapping {
+        opacity: 0;
+        transform: scale(1.06);
+      }
+
+      .stage-sheen {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          420px circle at var(--mx, 50%) var(--my, 50%),
+          rgba(255, 255, 255, 0.085),
+          transparent 62%
+        );
+        opacity: 0;
+        transition: opacity 280ms var(--ease-out);
+      }
+
+      .product-stage:hover .stage-sheen {
+        opacity: 1;
+      }
+
+      .stage-scrim {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(14, 13, 12, 0.08) 0%,
+          rgba(14, 13, 12, 0) 55%,
+          rgba(14, 13, 12, 0.56) 100%
+        );
+      }
+
+      /* Fallback container when image fails */
+      .img-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        background:
+          radial-gradient(circle at 50% 40%, rgba(var(--accent-rgb), 0.25), transparent 65%),
+          #161412;
+        color: var(--text-soft);
+        text-align: center;
+        padding: 24px;
+      }
+
+      .has-error .img-fallback {
+        display: flex;
+      }
+
+      .has-error .product-img {
+        opacity: 0;
+      }
+
+      /* Interactive Apple-style Hotspots */
+      .hotspot-layer {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+      }
+
+      .hotspot-pin {
+        position: absolute;
+        width: 34px;
+        height: 34px;
+        margin: -17px 0 0 -17px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        background: rgba(14, 13, 12, 0.58);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.95rem;
+        font-weight: 500;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        transition:
+          transform 200ms var(--ease-out),
+          background 220ms var(--ease-out),
+          border-color 220ms var(--ease-out),
+          color 220ms var(--ease-out);
+      }
+
+      .hotspot-pin::before {
+        content: "";
+        position: absolute;
+        inset: -6px;
+        border-radius: 50%;
+        border: 1px solid rgba(var(--accent-rgb), 0.45);
+        opacity: 0.65;
+        transform: scale(1);
+        transition:
+          transform 320ms var(--ease-out),
+          opacity 320ms var(--ease-out),
+          border-color 650ms var(--ease-theme);
+      }
+
+      .hotspot-pin:hover,
+      .hotspot-pin[aria-expanded="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+        transform: scale(1.1);
+      }
+
+      .hotspot-pin:hover::before,
+      .hotspot-pin[aria-expanded="true"]::before {
+        transform: scale(1.22);
+        opacity: 0.95;
+      }
+
+      .hotspot-pin span {
+        display: inline-block;
+        line-height: 1;
+        transition: transform 220ms var(--ease-out);
+      }
+
+      .hotspot-pin[aria-expanded="true"] span {
+        transform: rotate(45deg);
+      }
+
+      .hotspot-card {
+        position: absolute;
+        z-index: 6;
+        width: min(260px, 74vw);
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        background: var(--bg-glass-strong);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid rgba(var(--accent-rgb), 0.36);
+        box-shadow: 0 22px 50px rgba(0, 0, 0, 0.72);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(6px) scale(0.97);
+        transition:
+          opacity 200ms var(--ease-out),
+          transform 200ms var(--ease-out);
+      }
+
+      .hotspot-card.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+      }
+
+      .hotspot-card-kicker {
+        font-size: 0.72rem;
+        color: var(--accent);
+        margin-bottom: 4px;
+        font-weight: 500;
+      }
+
+      .hotspot-card-title {
+        font-family: var(--font-display);
+        font-size: 1.2rem;
+        line-height: 1.15;
+        color: var(--text);
+        margin: 0 0 6px;
+      }
+
+      .hotspot-card-desc {
+        margin: 0;
+        font-size: 0.82rem;
+        line-height: 1.5;
+        color: var(--text-soft);
+      }
+
+      .stage-hint {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      /* 3-Universe Switcher Bar */
+      .universe-switcher {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        padding-top: 28px;
+        border-top: 1px solid var(--hairline);
+        margin-top: 32px;
+      }
+
+      .universe-btn {
+        position: relative;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-top: 2px solid transparent;
+        padding: 16px 8px 8px;
+        margin-top: -29px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition:
+          border-color 420ms var(--ease-theme),
+          opacity 220ms var(--ease-out);
+        opacity: 0.56;
+      }
+
+      .universe-btn:hover {
+        opacity: 0.88;
+      }
+
+      .universe-btn.active {
+        opacity: 1;
+        border-top-color: var(--swatch, var(--accent));
+      }
+
+      .universe-btn-index {
+        font-size: 0.76rem;
+        font-weight: 500;
+        color: var(--swatch, var(--accent));
+      }
+
+      .universe-btn-name {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 500;
+        line-height: 1.15;
+        color: var(--text);
+      }
+
+      .universe-btn-sub {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* =====================================================================
+         Editorial Metrics Strip (Scroll Counters)
+         ===================================================================== */
+      .metrics-band {
+        padding: 72px 0;
+        border-top: 1px solid var(--hairline);
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+
+      .metric-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .metric-value {
+        font-family: var(--font-display);
+        font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+        font-weight: 500;
+        line-height: 1;
+        color: var(--text);
+      }
+
+      .metric-value span {
+        color: var(--accent);
+        transition: color 650ms var(--ease-theme);
+      }
+
+      .metric-label {
+        font-size: 0.9rem;
+        color: var(--text-soft);
+      }
+
+      .metric-note {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* =====================================================================
+         Section Headings
+         ===================================================================== */
+      .section {
+        padding: 96px 0;
+      }
+
+      .section-head {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 60ch;
+        margin-bottom: 48px;
+      }
+
+      .section-kicker {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--accent);
+        transition: color 650ms var(--ease-theme);
+      }
+
+      .section-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.15rem, 3.8vw, 3.2rem);
+        font-weight: 500;
+        line-height: 1.05;
+        text-wrap: balance;
+        color: var(--text);
+      }
+
+      .section-desc {
+        margin: 0;
+        font-size: 0.98rem;
+        line-height: 1.62;
+        color: var(--text-soft);
+      }
+
+      /* =====================================================================
+         Signature Collection Gallery (Scroll-linked theme selection)
+         ===================================================================== */
+      .collection-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+      }
+
+      .creation-card {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        text-align: left;
+        transition: transform 240ms var(--ease-out);
+      }
+
+      .creation-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .creation-card-media {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--bg-elevated);
+        box-shadow: 0 0 0 1px var(--hairline);
+        transition: box-shadow 320ms var(--ease-out);
+      }
+
+      .creation-card.active .creation-card-media {
+        box-shadow:
+          0 24px 50px -22px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(var(--card-accent-rgb), 0.72);
+      }
+
+      .creation-card-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 550ms var(--ease-out);
+      }
+
+      .creation-card:hover .creation-card-media img {
+        transform: scale(1.045);
+      }
+
+      .creation-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .creation-card-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .creation-card-meta strong {
+        color: var(--card-accent);
+        font-weight: 500;
+      }
+
+      .creation-card-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.55rem;
+        font-weight: 500;
+        line-height: 1.12;
+        color: var(--text);
+      }
+
+      .creation-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px solid var(--hairline);
+        margin-top: auto;
+        font-size: 0.88rem;
+      }
+
+      .creation-card-price {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .creation-card-cta {
+        color: var(--card-accent);
+        font-weight: 500;
+      }
+
+      /* =====================================================================
+         Instant Visual Configurator
+         ===================================================================== */
+      .config-section {
+        border-top: 1px solid var(--hairline);
+      }
+
+      .config-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: 48px;
+        align-items: stretch;
+      }
+
+      .config-preview-col {
+        position: relative;
+      }
+
+      .config-preview-sticky {
+        position: sticky;
+        top: calc(var(--header-h) + 28px);
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .preview-frame {
+        position: relative;
+        aspect-ratio: 4 / 3;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--bg-elevated);
+        box-shadow:
+          0 34px 70px -30px rgba(0, 0, 0, 0.85),
+          0 0 0 1px rgba(var(--accent-rgb), 0.25);
+        transition: box-shadow 650ms var(--ease-theme);
+      }
+
+      .preview-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition:
+          opacity 300ms var(--ease-out),
+          transform 500ms var(--ease-out);
+      }
+
+      .preview-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(14, 13, 12, 0.45) 0%,
+          rgba(14, 13, 12, 0) 36%,
+          rgba(14, 13, 12, 0.86) 100%
+        );
+        pointer-events: none;
+      }
+
+      .preview-top-bar {
+        position: absolute;
+        top: 18px;
+        left: 20px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        z-index: 2;
+      }
+
+      .preview-kicker {
+        font-size: 0.78rem;
+        color: rgba(245, 242, 236, 0.9);
+      }
+
+      .preview-kicker span {
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .view-toggle-btn {
+        background: rgba(14, 13, 12, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--hairline-strong);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 7px 14px;
+        font-size: 0.76rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition:
+          border-color 180ms var(--ease-out),
+          color 180ms var(--ease-out);
+      }
+
+      .view-toggle-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .preview-caption {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 20px;
+        z-index: 2;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .preview-caption-left {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .preview-model-name {
+        font-family: var(--font-display);
+        font-size: 1.85rem;
+        font-weight: 500;
+        line-height: 1.05;
+        color: var(--text);
+      }
+
+      .preview-attrs {
+        font-size: 0.82rem;
+        color: rgba(245, 242, 236, 0.84);
+      }
+
+      .preview-total-box {
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      .preview-total-label {
+        font-size: 0.72rem;
+        color: rgba(245, 242, 236, 0.65);
+      }
+
+      .preview-total-value {
+        font-family: var(--font-display);
+        font-size: 2rem;
+        line-height: 1;
+        color: var(--accent);
+        transition: color 650ms var(--ease-theme);
+      }
+
+      .preview-format-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 16px 20px;
+        border-radius: var(--radius-md);
+        background: var(--bg-elevated);
+        border: 1px solid var(--hairline);
+        font-size: 0.86rem;
+      }
+
+      .preview-format-left {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .preview-format-title {
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .preview-format-sub {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+      }
+
+      .flavor-swatch-preview {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-soft);
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+
+      .swatch-circle {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        flex-shrink: 0;
+      }
+
+      /* Right Column: Controls */
+      .config-controls {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .control-group {
+        padding: 24px 0;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .control-group:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .control-label-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .control-label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .control-value {
+        font-size: 0.84rem;
+        color: var(--accent);
+        transition: color 650ms var(--ease-theme);
+      }
+
+      /* Model selector */
+      .choice-grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .choice-grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .choice-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 6px;
+        min-height: 44px;
+        padding: 13px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-elevated);
+        border: 1px solid var(--hairline);
+        color: var(--text-soft);
+        cursor: pointer;
+        text-align: left;
+        transition:
+          border-color 200ms var(--ease-out),
+          background 200ms var(--ease-out),
+          color 200ms var(--ease-out);
+      }
+
+      .choice-btn:hover {
+        border-color: var(--hairline-strong);
+        color: var(--text);
+      }
+
+      .choice-btn.active {
+        border-color: var(--accent);
+        background: rgba(var(--accent-rgb), 0.11);
+        color: var(--text);
+      }
+
+      .choice-btn-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .choice-btn-sub {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+      }
+
+      .choice-btn.active .choice-btn-sub {
+        color: var(--accent);
+      }
+
+      /* Guest stepper + Range slider */
+      .servings-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .stepper {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--hairline-strong);
+        border-radius: 999px;
+        padding: 3px;
+        background: var(--bg-elevated);
+        flex-shrink: 0;
+      }
+
+      .stepper-btn {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 0;
+        background: transparent;
+        color: var(--text);
+        font-size: 1.15rem;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 180ms var(--ease-out),
+          color 180ms var(--ease-out);
+      }
+
+      .stepper-btn:hover {
+        background: rgba(var(--accent-rgb), 0.18);
+        color: var(--accent);
+      }
+
+      .stepper-val {
+        min-width: 56px;
+        text-align: center;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      .range-wrap {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .range-input {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--hairline-strong);
+        outline: none;
+        cursor: pointer;
+      }
+
+      .range-input::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid var(--bg);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+        transition:
+          transform 160ms var(--ease-out),
+          background 600ms var(--ease-theme);
+      }
+
+      .range-input::-webkit-slider-thumb:hover {
+        transform: scale(1.15);
+      }
+
+      .range-input::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--accent);
+        border: 2px solid var(--bg);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        cursor: pointer;
+      }
+
+      .range-marks {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+
+      /* Date input & 48h rule alert */
+      .date-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--hairline-strong);
+        background: var(--bg-elevated);
+        color: var(--text);
+        font-size: 0.9rem;
+        color-scheme: dark;
+        transition: border-color 180ms var(--ease-out);
+      }
+
+      .date-input:hover,
+      .date-input:focus {
+        border-color: var(--accent);
+      }
+
+      .rule-alert {
+        display: none;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        background: var(--warn-bg);
+        border: 1px solid var(--warn-border);
+        color: var(--warn);
+        font-size: 0.82rem;
+        line-height: 1.48;
+      }
+
+      .rule-alert.visible {
+        display: flex;
+      }
+
+      .rule-alert svg {
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .config-submit-row {
+        padding-top: 24px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      /* =====================================================================
+         Atelier Savoir-Faire (Editorial Parallax Rest Band)
+         ===================================================================== */
+      .atelier-band {
+        padding: 96px 0;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .atelier-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+        gap: 48px;
+        align-items: center;
+      }
+
+      .atelier-media {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: var(--bg-elevated);
+      }
+
+      .atelier-media img {
+        width: 100%;
+        height: 112%;
+        object-fit: cover;
+        transform: translateY(-6%);
+        will-change: transform;
+      }
+
+      .atelier-copy {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .atelier-quote {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+        font-weight: 400;
+        font-style: italic;
+        line-height: 1.24;
+        color: var(--text);
+      }
+
+      .atelier-meta {
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+
+      /* =====================================================================
+         Conditions Section (Clean Hairlines, Zero Text Wall)
+         ===================================================================== */
+      .conditions-section {
+        padding: 88px 0 96px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .conditions-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 32px;
+      }
+
+      .condition-col {
+        padding-top: 20px;
+        border-top: 1px solid var(--hairline-strong);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .condition-index {
+        font-size: 0.78rem;
+        color: var(--accent);
+        font-weight: 500;
+        transition: color 650ms var(--ease-theme);
+      }
+
+      .condition-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.65rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .condition-text {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.62;
+        color: var(--text-soft);
+      }
+
+      /* Footer */
+      .site-footer {
+        padding: 40px 0 48px;
+        border-top: 1px solid var(--hairline);
+      }
+
+      .footer-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      .footer-brand {
+        font-family: var(--font-display);
+        font-size: 1.15rem;
+        letter-spacing: 0.14em;
+        color: var(--text);
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        color: var(--text-muted);
+        transition: color 180ms var(--ease-out);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      /* =====================================================================
+         Sticky Bottom Conversion Bar (Apple-style)
+         ===================================================================== */
+      .sticky-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 38;
+        height: var(--bar-h);
+        background: var(--bg-glass-strong);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        border-top: 1px solid rgba(var(--accent-rgb), 0.25);
+        display: flex;
+        align-items: center;
+        transition: border-color 650ms var(--ease-theme);
+      }
+
+      .sticky-bar-inner {
+        width: 100%;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 28px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .sticky-summary {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+      }
+
+      .sticky-title {
+        font-family: var(--font-display);
+        font-size: 1.28rem;
+        font-weight: 500;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .sticky-meta {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+
+      .sticky-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-shrink: 0;
+      }
+
+      .sticky-total {
+        font-family: var(--font-display);
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: var(--accent);
+        white-space: nowrap;
+        transition: color 650ms var(--ease-theme);
+      }
+
+      /* =====================================================================
+         2-Step Slide-Over Drawer (WhatsApp Invisible Checkout)
+         ===================================================================== */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        background: rgba(6, 5, 4, 0.72);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 280ms var(--ease-out);
+      }
+
+      .drawer-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 61;
+        width: min(460px, 100vw);
+        background: #141311;
+        border-left: 1px solid var(--hairline-strong);
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 360ms var(--ease-out);
+        box-shadow: -28px 0 80px rgba(0, 0, 0, 0.75);
+      }
+
+      .drawer.open {
+        transform: translateX(0);
+      }
+
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 24px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .drawer-head-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .drawer-step-meta {
+        font-size: 0.76rem;
+        color: var(--accent);
+        font-weight: 500;
+      }
+
+      .drawer-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.7rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+
+      .drawer-close {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--hairline);
+        background: transparent;
+        color: var(--text-soft);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          border-color 180ms var(--ease-out),
+          color 180ms var(--ease-out);
+      }
+
+      .drawer-close:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .drawer-step {
+        display: none;
+        flex-direction: column;
+        gap: 20px;
+        animation: stepIn 240ms var(--ease-out);
+      }
+
+      .drawer-step.active {
+        display: flex;
+      }
+
+      @keyframes stepIn {
+        from {
+          opacity: 0;
+          transform: translateX(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .drawer-preview {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .drawer-thumb {
+        width: 96px;
+        height: 72px;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        background: var(--bg-elevated);
+        flex-shrink: 0;
+      }
+
+      .drawer-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .drawer-preview-name {
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        color: var(--text);
+        line-height: 1.1;
+      }
+
+      .drawer-preview-sub {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .recap-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
+      }
+
+      .recap-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        font-size: 0.88rem;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .recap-row dt {
+        color: var(--text-muted);
+      }
+
+      .recap-row dd {
+        margin: 0;
+        color: var(--text);
+        text-align: right;
+        font-weight: 500;
+      }
+
+      .drawer-total-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding-top: 6px;
+      }
+
+      .drawer-total-row span {
+        font-size: 0.9rem;
+        color: var(--text-soft);
+      }
+
+      .drawer-total-row strong {
+        font-family: var(--font-display);
+        font-size: 2.15rem;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .field-group label {
+        font-size: 0.84rem;
+        font-weight: 500;
+        color: var(--text-soft);
+      }
+
+      .text-input {
+        width: 100%;
+        min-height: 46px;
+        padding: 12px 14px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--hairline-strong);
+        background: var(--bg-elevated);
+        color: var(--text);
+        font-size: 0.95rem;
+        transition: border-color 180ms var(--ease-out);
+      }
+
+      .text-input::placeholder {
+        color: var(--text-muted);
+      }
+
+      .text-input:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+
+      .whatsapp-preview {
+        padding: 14px 16px;
+        border-radius: var(--radius-sm);
+        background: var(--bg-elevated);
+        border: 1px solid var(--hairline);
+        font-size: 0.8rem;
+        line-height: 1.55;
+        color: var(--text-soft);
+        white-space: pre-line;
+      }
+
+      .drawer-foot {
+        padding: 18px 24px 24px;
+        border-top: 1px solid var(--hairline);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .drawer-foot-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      .drawer-foot-row .btn {
+        flex: 1;
+      }
+
+      .copy-feedback {
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--accent);
+        min-height: 18px;
+      }
+
+      .drawer-note {
+        margin: 0;
+        text-align: center;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+      }
+
+      /* Scroll Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition:
+          opacity 680ms var(--ease-out),
+          transform 680ms var(--ease-out);
+      }
+
+      .reveal.in-view {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* =====================================================================
+         Responsive Breakpoints
+         ===================================================================== */
+      @media (max-width: 980px) {
+        .hero-grid,
+        .config-layout,
+        .atelier-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+
+        .hero {
+          min-height: auto;
+          padding-top: calc(var(--header-h) + 20px);
+        }
+
+        .collection-grid,
+        .conditions-grid {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+
+        .config-preview-sticky {
+          position: static;
+        }
+
+        .metrics-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 760px) {
+        :root {
+          --header-h: 58px;
+          --bar-h: 62px;
+        }
+
+        .wrap,
+        .header-inner,
+        .sticky-bar-inner {
+          padding: 0 18px;
+        }
+
+        .nav-links,
+        .header-actions .btn-primary {
+          display: none;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+        }
+
+        .universe-switcher {
+          gap: 10px;
+        }
+
+        .universe-btn-name {
+          font-size: 1.08rem;
+        }
+
+        .universe-btn-sub {
+          display: none;
+        }
+
+        .metrics-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .choice-grid-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .servings-row {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .stepper {
+          align-self: flex-start;
+        }
+
+        .sticky-meta {
+          display: none;
+        }
+
+        .sticky-total {
+          font-size: 1.35rem;
+        }
+
+        .sticky-right {
+          gap: 12px;
+        }
+
+        .sticky-right .btn {
+          padding: 9px 14px;
+          font-size: 0.78rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="studio-halo" aria-hidden="true"></div>
+    <div class="studio-grain" aria-hidden="true"></div>
+
+    <!-- =================================================================
+         Header (Strict 3-zone top bar)
+         ================================================================= -->
+    <header class="site-header" id="site-header">
+      <div class="header-inner">
+        <a href="#top" class="brand">Maison Éclat</a>
+
+        <nav class="nav-links" aria-label="Navigation principale">
+          <a href="#creations">Créations</a>
+          <a href="#configurateur">Configurateur</a>
+          <a href="#conditions">Conditions</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" data-open-drawer>
+            Commander
+          </button>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <line x1="4" y1="8" x2="20" y2="8" />
+              <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+      <a href="#creations" data-close-mobile>Créations</a>
+      <a href="#configurateur" data-close-mobile>Configurateur</a>
+      <a href="#conditions" data-close-mobile>Conditions</a>
+      <button type="button" class="btn btn-primary" data-open-drawer data-close-mobile style="margin-top: 12px; width: fit-content;">
+        Finaliser la demande →
+      </button>
+    </div>
+
+    <main id="top">
+      <!-- ===============================================================
+           Hero Showcase (Full-screen studio stage + Dynamic Theme + Hotspots)
+           =============================================================== -->
+      <section class="hero" aria-label="Créations signatures">
+        <div class="wrap">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <div class="meta-line">
+                <span class="accent-label" id="hero-index">01. Or chaud</span>
+                <span aria-hidden="true">·</span>
+                <span>Haute pâtisserie, Lyon</span>
+                <span aria-hidden="true">·</span>
+                <span id="hero-category">Layer Cake Signature</span>
+              </div>
+
+              <h1 class="hero-title" id="hero-title">L’Or Noir</h1>
+
+              <p class="hero-subtitle" id="hero-subtitle">
+                Chocolat Grand Cru 70 %, croustillant praliné noisette du Piémont et feuille d’or 24 carats posée à la main.
+              </p>
+
+              <div class="hero-price-row">
+                <span class="hero-price tabular" id="hero-price">6,50 €</span>
+                <span class="hero-price-note" id="hero-price-note">par part · dès 10 parts</span>
+              </div>
+
+              <div class="hero-cta-row">
+                <a href="#configurateur" class="btn btn-primary">
+                  Composer ma création
+                </a>
+                <button type="button" class="btn btn-ghost" data-open-drawer>
+                  Demande rapide
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-column">
+              <div class="stage-perspective" id="stage-perspective">
+                <div class="product-stage" id="product-stage">
+                  <div class="product-stage-glow" aria-hidden="true"></div>
+                  <div class="product-stage-inner" id="hero-stage-frame">
+                    <img
+                      id="hero-image"
+                      class="product-img"
+                      src="/src/assets/images/creation_or_noir_1798278183491.jpg"
+                      alt="L’Or Noir — Layer Cake Chocolat et Praliné de la Maison Éclat"
+                      referrerpolicy="no-referrer"
+                    />
+                    <div class="img-fallback">
+                      <span style="font-family: var(--font-display); font-size: 1.8rem;">MAISON ÉCLAT</span>
+                      <span style="font-size: 0.85rem;">Création photographique de l’atelier</span>
+                    </div>
+                    <div class="stage-scrim" aria-hidden="true"></div>
+                    <div class="stage-sheen" aria-hidden="true"></div>
+
+                    <!-- Interactive hotspots injected cleanly per creation -->
+                    <div class="hotspot-layer" id="hotspot-layer"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="stage-hint">
+                Survolez la création pour l’incliner · Touchez les points + pour révéler les textures
+              </div>
+            </div>
+          </div>
+
+          <!-- 3-Universe Interactive Switcher -->
+          <div class="universe-switcher" role="tablist" aria-label="Choisir un univers">
+            <button
+              type="button"
+              class="universe-btn active"
+              role="tab"
+              aria-selected="true"
+              data-select-creation="or-noir"
+              style="--swatch: #D4AF37;"
+            >
+              <span class="universe-btn-index tabular">01</span>
+              <span class="universe-btn-name">L’Or Noir</span>
+              <span class="universe-btn-sub">Layer Cake Chocolat &amp; Praliné</span>
+            </button>
+
+            <button
+              type="button"
+              class="universe-btn"
+              role="tab"
+              aria-selected="false"
+              data-select-creation="rubis-ete"
+              style="--swatch: #C85A7C;"
+            >
+              <span class="universe-btn-index tabular">02</span>
+              <span class="universe-btn-name">Rubis d’Été</span>
+              <span class="universe-btn-sub">Wedding Cake Framboise &amp; Rose</span>
+            </button>
+
+            <button
+              type="button"
+              class="universe-btn"
+              role="tab"
+              aria-selected="false"
+              data-select-creation="coffret-prestige"
+              style="--swatch: #5B8A72;"
+            >
+              <span class="universe-btn-index tabular">03</span>
+              <span class="universe-btn-name">Coffret Prestige</span>
+              <span class="universe-btn-sub">Buffet Cocktail Événementiel</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           Metrics Strip (Animated Counters via IntersectionObserver)
+           =============================================================== -->
+      <section class="metrics-band" aria-label="Engagements de la maison">
+        <div class="wrap">
+          <div class="metrics-grid">
+            <div class="metric-item reveal">
+              <div class="metric-value tabular">
+                <span data-counter="100">0</span> %
+              </div>
+              <div class="metric-label">Artisanal</div>
+              <div class="metric-note">Façonné chaque matin dans notre atelier de Lyon 6e</div>
+            </div>
+
+            <div class="metric-item reveal">
+              <div class="metric-value tabular">
+                <span data-counter="48">0</span>h
+              </div>
+              <div class="metric-label">Délai minimum</div>
+              <div class="metric-note">Garantie de fraîcheur absolue et de finitions impeccables</div>
+            </div>
+
+            <div class="metric-item reveal">
+              <div class="metric-value">
+                <span>Sur-mesure</span>
+              </div>
+              <div class="metric-label">De 10 à 100 convives</div>
+              <div class="metric-note">Pièces montées, entremets et buffets d’exception</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           Collection Overview (3 cards synced with active universe)
+           =============================================================== -->
+      <section class="section" id="creations">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-kicker">Collection permanente</span>
+            <h2 class="section-title">Trois univers, une signature</h2>
+            <p class="section-desc">
+              Sélectionnez une création pour transformer l’atmosphère de la maison et pré-charger le configurateur.
+            </p>
+          </div>
+
+          <div class="collection-grid" id="collection-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           Instant Visual Configurator
+           =============================================================== -->
+      <section class="section config-section" id="configurateur">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-kicker">Configurateur atelier</span>
+            <h2 class="section-title">Composez votre pièce</h2>
+            <p class="section-desc">
+              Ajustez le modèle, le nombre de convives et les finitions. Le tarif et le format recommandé se mettent à jour instantanément.
+            </p>
+          </div>
+
+          <div class="config-layout">
+            <!-- Left Sticky Live Preview -->
+            <div class="config-preview-col reveal">
+              <div class="config-preview-sticky">
+                <div class="preview-frame" id="config-preview-frame">
+                  <img
+                    id="config-preview-img"
+                    src="/src/assets/images/creation_or_noir_1798278183491.jpg"
+                    alt="Aperçu de votre création configurée"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div class="img-fallback">
+                    <span style="font-family: var(--font-display); font-size: 1.6rem;">Aperçu Maison Éclat</span>
+                  </div>
+                  <div class="preview-scrim" aria-hidden="true"></div>
+
+                  <div class="preview-top-bar">
+                    <span class="preview-kicker">
+                      <span id="preview-kicker-accent">Aperçu</span> · <span id="preview-servings-badge" style="color: var(--text); font-weight: 500;" class="tabular">24 parts</span>
+                    </span>
+                    <button type="button" class="view-toggle-btn" id="view-toggle-btn">
+                      Voir la coupe
+                    </button>
+                  </div>
+
+                  <div class="preview-caption">
+                    <div class="preview-caption-left">
+                      <div class="preview-model-name" id="preview-model-name">L’Or Noir</div>
+                      <div class="preview-attrs" id="preview-attrs">Chocolat Grand Cru · Feuille d’or 24k</div>
+                    </div>
+                    <div class="preview-total-box">
+                      <div class="preview-total-label">Total estimé</div>
+                      <div class="preview-total-value tabular" id="preview-total">168 €</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="preview-format-bar">
+                  <div class="preview-format-left">
+                    <span class="preview-format-title" id="format-recommendation">2 étages — idéal pour 24 invités</span>
+                    <span class="preview-format-sub" id="delivery-summary-line">Retrait Atelier Lyon 6e (0 €)</span>
+                  </div>
+                  <div class="flavor-swatch-preview">
+                    <span class="swatch-circle" id="swatch-flavor-dot" style="background: #4A2B20;"></span>
+                    <span id="swatch-flavor-label">Chocolat Grand Cru</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Controls -->
+            <div class="config-controls reveal">
+              <!-- 1. Modèle -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">Modèle</span>
+                  <span class="control-value tabular" id="model-unit-price">6,50 € / part</span>
+                </div>
+                <div class="choice-grid-3" id="model-choices"></div>
+              </div>
+
+              <!-- 2. Parts / Convives -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="servings-range">Parts / convives</label>
+                  <span class="control-value tabular" id="servings-readout">24 parts</span>
+                </div>
+                <div class="servings-row">
+                  <div class="stepper" role="group" aria-label="Ajuster le nombre de parts">
+                    <button type="button" class="stepper-btn" id="stepper-minus" aria-label="Retirer 2 parts">−</button>
+                    <span class="stepper-val tabular" id="stepper-val">24</span>
+                    <button type="button" class="stepper-btn" id="stepper-plus" aria-label="Ajouter 2 parts">+</button>
+                  </div>
+                  <div class="range-wrap">
+                    <input
+                      type="range"
+                      id="servings-range"
+                      class="range-input"
+                      min="10"
+                      max="100"
+                      step="2"
+                      value="24"
+                      aria-label="Curseur du nombre de parts"
+                    />
+                    <div class="range-marks tabular">
+                      <span>10</span>
+                      <span>30</span>
+                      <span>60</span>
+                      <span>100</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. Parfum dominant -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">Parfum dominant</span>
+                  <span class="control-value" id="flavor-readout">Chocolat Grand Cru</span>
+                </div>
+                <div class="choice-grid-2" id="flavor-choices"></div>
+              </div>
+
+              <!-- 4. Finition -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <span class="control-label">Finition atelier</span>
+                  <span class="control-value tabular" id="finish-readout">Feuille d’or (+12 €)</span>
+                </div>
+                <div class="choice-grid-3" id="finish-choices"></div>
+              </div>
+
+              <!-- 5. Date & Logistique -->
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label class="control-label" for="event-date">Date souhaitée</label>
+                  <span class="control-value" id="date-rule-status">Délai 48h respecté</span>
+                </div>
+                <input type="date" id="event-date" class="date-input" />
+                <div class="rule-alert" id="date-alert" role="alert">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                  <span id="date-alert-text">
+                    Notre atelier requiert un délai minimum de 48h. Vous pouvez envoyer votre demande sur WhatsApp pour vérifier une disponibilité express.
+                  </span>
+                </div>
+
+                <div class="choice-grid-2" id="delivery-choices" style="margin-top: 6px;"></div>
+              </div>
+
+              <!-- Submit Action -->
+              <div class="config-submit-row">
+                <div>
+                  <div style="font-size: 0.78rem; color: var(--text-muted);">Estimation transparente</div>
+                  <div style="font-family: var(--font-display); font-size: 2rem; line-height: 1.05; color: var(--text);" class="tabular" id="config-total-footer">168 €</div>
+                </div>
+                <button type="button" class="btn btn-primary" data-open-drawer>
+                  Finaliser la demande →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           Atelier Craftsmanship Rest Section (Parallax)
+           =============================================================== -->
+      <section class="atelier-band" aria-label="Savoir-faire de l'atelier">
+        <div class="wrap">
+          <div class="atelier-grid">
+            <div class="atelier-media reveal">
+              <img
+                id="atelier-parallax-img"
+                src="/src/assets/images/atelier_lyon_savoir_1798278185428.jpg"
+                alt="Geste précis de notre cheffe pâtissière posant la feuille d'or dans l'atelier de Lyon"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div class="atelier-copy reveal">
+              <span class="section-kicker">Atelier Lyon 6e · Foch</span>
+              <blockquote class="atelier-quote">
+                « Chaque entremets est pensé comme une architecture éphémère : équilibre franc des textures, sucrosité retenue, finitions au millimètre. »
+              </blockquote>
+              <div class="atelier-meta">
+                Maison Éclat · Pâtisserie contemporaine &amp; traiteur d’événements
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           Conditions Section
+           =============================================================== -->
+      <section class="conditions-section" id="conditions">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <span class="section-kicker">Informations pratiques</span>
+            <h2 class="section-title">Conditions de commande</h2>
+          </div>
+
+          <div class="conditions-grid">
+            <div class="condition-col reveal">
+              <span class="condition-index tabular">01.</span>
+              <h3 class="condition-title">Délais &amp; disponibilité</h3>
+              <p class="condition-text">
+                Commande conseillée 5 jours avant l’événement (48h minimum). Pour les pièces montées et réceptions de plus de 40 invités, nous recommandons de réserver 10 jours à l’avance.
+              </p>
+            </div>
+
+            <div class="condition-col reveal">
+              <span class="condition-index tabular">02.</span>
+              <h3 class="condition-title">Retrait &amp; livraison</h3>
+              <p class="condition-text">
+                Retrait offert à notre atelier de Lyon 6e sur créneau convenu. Livraison réfrigérée à domicile ou sur le lieu de réception (Grand Lyon) pour 15 € forfaitaires.
+              </p>
+            </div>
+
+            <div class="condition-col reveal">
+              <span class="condition-index tabular">03.</span>
+              <h3 class="condition-title">Validation sans paiement en ligne</h3>
+              <p class="condition-text">
+                Aucun débit bancaire immédiat. Votre demande est transmise directement sur WhatsApp pour confirmer le créneau et les allergènes éventuels (gluten, lactose, fruits à coque).
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-inner">
+          <span class="footer-brand">MAISON ÉCLAT</span>
+          <span>Lyon 6e · Créations &amp; Événements · Tarifs TTC en €</span>
+          <div class="footer-links">
+            <a href="#creations">Créations</a>
+            <a href="#configurateur">Configurateur</a>
+            <a href="#conditions">Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- =================================================================
+         Persistent Sticky Bottom Bar (Apple-style)
+         ================================================================= -->
+    <aside class="sticky-bar" aria-label="Récapitulatif de votre sélection">
+      <div class="sticky-bar-inner">
+        <div class="sticky-summary">
+          <span class="sticky-title" id="sticky-title">L’Or Noir</span>
+          <span class="sticky-meta tabular" id="sticky-meta">24 parts · Chocolat Grand Cru · Retrait 0 €</span>
+        </div>
+
+        <div class="sticky-right">
+          <span class="sticky-total tabular" id="sticky-total">168 €</span>
+          <button type="button" class="btn btn-primary" data-open-drawer>
+            Finaliser la demande →
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- =================================================================
+         2-Step Slide-Over Drawer (Conversion invisible vers WhatsApp)
+         ================================================================= -->
+    <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+    <div
+      class="drawer"
+      id="order-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <div class="drawer-head-info">
+          <span class="drawer-step-meta tabular" id="drawer-step-meta">Étape 1 sur 2</span>
+          <h2 class="drawer-title" id="drawer-title">Votre création</h2>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Fermer le tiroir">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="drawer-body">
+        <!-- Étape 1 : Récapitulatif -->
+        <div class="drawer-step active" id="drawer-step-1">
+          <div class="drawer-preview">
+            <div class="drawer-thumb">
+              <img
+                id="drawer-thumb-img"
+                src="/src/assets/images/creation_or_noir_1798278183491.jpg"
+                alt="Création sélectionnée"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+            <div>
+              <div class="drawer-preview-name" id="drawer-model-name">L’Or Noir</div>
+              <div class="drawer-preview-sub" id="drawer-model-format">2 étages — idéal pour 24 invités</div>
+            </div>
+          </div>
+
+          <dl class="recap-list">
+            <div class="recap-row">
+              <dt>Modèle</dt>
+              <dd id="recap-model">Layer Cake Signature</dd>
+            </div>
+            <div class="recap-row">
+              <dt>Parts / convives</dt>
+              <dd class="tabular" id="recap-servings">24 parts</dd>
+            </div>
+            <div class="recap-row">
+              <dt>Parfum dominant</dt>
+              <dd id="recap-flavor">Chocolat Grand Cru</dd>
+            </div>
+            <div class="recap-row">
+              <dt>Finition</dt>
+              <dd id="recap-finish">Feuille d’or 24k (+12 €)</dd>
+            </div>
+            <div class="recap-row">
+              <dt>Logistique</dt>
+              <dd id="recap-delivery">Retrait Atelier (0 €)</dd>
+            </div>
+            <div class="recap-row">
+              <dt>Date souhaitée</dt>
+              <dd class="tabular" id="recap-date">—</dd>
+            </div>
+          </dl>
+
+          <div class="drawer-total-row">
+            <span>Total estimé TTC</span>
+            <strong class="tabular" id="drawer-total">168 €</strong>
+          </div>
+        </div>
+
+        <!-- Étape 2 : 2 champs simples + WhatsApp -->
+        <div class="drawer-step" id="drawer-step-2">
+          <div class="field-group">
+            <label for="customer-name">Votre prénom</label>
+            <input
+              type="text"
+              id="customer-name"
+              class="text-input"
+              placeholder="Ex : Camille"
+              autocomplete="given-name"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="drawer-date">Date souhaitée</label>
+            <input type="date" id="drawer-date" class="date-input" />
+          </div>
+
+          <div class="rule-alert" id="drawer-date-alert" role="alert">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+              <line x1="12" y1="9" x2="12" y2="13" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>Délai inférieur à 48h : précisez si possible votre flexibilité horaire lors de l’échange WhatsApp.</span>
+          </div>
+
+          <div class="field-group">
+            <label>Aperçu du message transmis</label>
+            <div class="whatsapp-preview" id="whatsapp-preview"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-foot">
+        <div id="drawer-foot-step-1">
+          <button type="button" class="btn btn-primary" id="btn-to-step-2" style="width: 100%; min-height: 46px;">
+            Continuer vers l’envoi →
+          </button>
+        </div>
+
+        <div id="drawer-foot-step-2" style="display: none; flex-direction: column; gap: 10px;">
+          <a
+            id="whatsapp-send-link"
+            href="https://wa.me/33600000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            style="width: 100%; min-height: 46px;"
+          >
+            Envoyer sur WhatsApp
+          </a>
+          <div class="drawer-foot-row">
+            <button type="button" class="btn btn-ghost" id="btn-back-step-1">
+              ← Retour
+            </button>
+            <button type="button" class="btn btn-ghost" id="btn-copy-message">
+              Copier le message
+            </button>
+          </div>
+          <div class="copy-feedback" id="copy-feedback" aria-live="polite"></div>
+        </div>
+
+        <p class="drawer-note">Réponse de l’atelier Lyon 6e sous 2h ouvrées · Aucun paiement requis maintenant.</p>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* =================================================================
+           1. Catalogue & Dynamic Universes
+           ================================================================= */
+        const CROSS_SECTION_IMG = "/src/assets/images/detail_coupe_saveur_1798278186655.jpg";
+
+        const CREATIONS = [
+          {
+            id: "or-noir",
+            index: "01",
+            themeLabel: "Or chaud",
+            accent: "#D4AF37",
+            accentRgb: "212, 175, 55",
+            name: "L’Or Noir",
+            shortModel: "Layer Cake Signature",
+            subtitle:
+              "Chocolat Grand Cru 70 %, croustillant praliné noisette du Piémont et feuille d’or 24 carats posée à la main.",
+            pricePerUnit: 6.5,
+            unitLabel: "part",
+            image: "/src/assets/images/creation_or_noir_1798278183491.jpg",
+            alt: "L’Or Noir — Layer Cake Chocolat et Praliné de la Maison Éclat",
+            defaultFlavor: "chocolat",
+            defaultFinish: "or",
+            supportsSliceView: true,
+            hotspots: [
+              {
+                x: 56,
+                y: 36,
+                kicker: "Finition",
+                title: "Feuille d’or 24k",
+                desc: "Rubans de cacao velours noir ponctués à la pince d’éclats d’or alimentaire.",
+              },
+              {
+                x: 42,
+                y: 53,
+                kicker: "Texture",
+                title: "Ganache Grand Cru 70 %",
+                desc: "Émulsion montée au chocolat de couverture noir intense, faible teneur en sucre.",
+              },
+              {
+                x: 52,
+                y: 71,
+                kicker: "Base",
+                title: "Praliné noisette du Piémont",
+                desc: "Noisettes torréfiées entières et feuilletine croustillante caramélisée à la fleur de sel.",
+              },
+            ],
+          },
+          {
+            id: "rubis-ete",
+            index: "02",
+            themeLabel: "Rose velours",
+            accent: "#C85A7C",
+            accentRgb: "200, 90, 124",
+            name: "Rubis d’Été",
+            shortModel: "Wedding Cake Floral",
+            subtitle:
+              "Architecture à étages habillée d’une crème velours ivoire, framboises fraîches de saison et pétales de rose de jardin.",
+            pricePerUnit: 8.5,
+            unitLabel: "part",
+            image: "/src/assets/images/creation_rubis_ete_1798278185672.jpg",
+            alt: "Rubis d’Été — Wedding Cake Framboise et Rose de la Maison Éclat",
+            defaultFlavor: "fruits-rouges",
+            defaultFinish: "fleurs",
+            supportsSliceView: true,
+            hotspots: [
+              {
+                x: 49,
+                y: 23,
+                kicker: "Couronne",
+                title: "Framboises & pétales",
+                desc: "Cueillies le matin même et associées à des roses non traitées sélectionnées à Lyon.",
+              },
+              {
+                x: 56,
+                y: 52,
+                kicker: "Insert",
+                title: "Confit acidulé framboise-rose",
+                desc: "Infusion florale légère équilibrée par une pointe de citron vert.",
+              },
+              {
+                x: 42,
+                y: 69,
+                kicker: "Structure",
+                title: "Glaçage velours ivoire",
+                desc: "Biscuit amande moelleux et ganache montée vanille de Madagascar, tenue parfaite en réception.",
+              },
+            ],
+          },
+          {
+            id: "coffret-prestige",
+            index: "03",
+            themeLabel: "Vert sauge",
+            accent: "#5B8A72",
+            accentRgb: "91, 138, 114",
+            name: "Coffret Prestige",
+            shortModel: "Buffet Cocktail Événementiel",
+            subtitle:
+              "Sélection salée-sucrée sur ardoise et laiton brossé : macarons pistache, tartelettes chocolat miroir et choux aux herbes fines.",
+            pricePerUnit: 14.0,
+            unitLabel: "convive",
+            image: "/src/assets/images/creation_coffret_prestige_1798278183317.jpg",
+            alt: "Coffret Prestige — Buffet Cocktail Événementiel de la Maison Éclat",
+            defaultFlavor: "pistache",
+            defaultFinish: "velours",
+            supportsSliceView: false,
+            hotspots: [
+              {
+                x: 43,
+                y: 34,
+                kicker: "Bouchée signature",
+                title: "Macarons pistache & vanille",
+                desc: "Coques aériennes garnies d’une ganache pistache de Sicile torréfiée.",
+              },
+              {
+                x: 78,
+                y: 44,
+                kicker: "Haute pâtisserie",
+                title: "Tartelettes noir miroir",
+                desc: "Pâte sucrée cacao croquante et crémeux fondant noir intense.",
+              },
+              {
+                x: 59,
+                y: 73,
+                kicker: "Cocktail salé",
+                title: "Choux craquelins aux herbes",
+                desc: "Garniture fraîche fouettée, fleurs comestibles et herbes aromatiques.",
+              },
+            ],
+          },
+        ];
+
+        const FLAVORS = [
+          { id: "chocolat", label: "Chocolat Grand Cru", swatch: "#4B2E22" },
+          { id: "vanille", label: "Vanille Madagascar", swatch: "#E8D7B9" },
+          { id: "fruits-rouges", label: "Fruits Rouges", swatch: "#B23A5A" },
+          { id: "pistache", label: "Pistache de Sicile", swatch: "#6E9168" },
+        ];
+
+        const FINISHES = [
+          { id: "velours", label: "Velours mat", price: 0, note: "Inclus" },
+          { id: "or", label: "Feuille d’or", price: 12, note: "+12 €" },
+          { id: "fleurs", label: "Fleurs fraîches", price: 18, note: "+18 €" },
+        ];
+
+        const DELIVERIES = [
+          { id: "retrait", label: "Retrait Atelier", sub: "Lyon 6e · 0 €", price: 0 },
+          { id: "livraison", label: "Livraison Réfrigérée", sub: "Grand Lyon · +15 €", price: 15 },
+        ];
+
+        /* =================================================================
+           2. Helper Functions
+           ================================================================= */
+        function getDefaultDateString(daysFromNow) {
+          const d = new Date();
+          d.setDate(d.getDate() + daysFromNow);
+          const yyyy = d.getFullYear();
+          const mm = String(d.getMonth() + 1).padStart(2, "0");
+          const dd = String(d.getDate()).padStart(2, "0");
+          return `${yyyy}-${mm}-${dd}`;
+        }
+
+        function formatEuro(amount) {
+          return Number.isInteger(amount)
+            ? `${amount.toLocaleString("fr-FR")} €`
+            : `${amount.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
+        }
+
+        function formatDateFR(dateStr) {
+          if (!dateStr) return "À définir";
+          const parts = dateStr.split("-");
+          if (parts.length !== 3) return dateStr;
+          const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return date.toLocaleDateString("fr-FR", {
+            weekday: "short",
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+        }
+
+        function isUnder48h(dateStr) {
+          if (!dateStr) return false;
+          const parts = dateStr.split("-");
+          const target = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]), 12, 0, 0);
+          const minAllowed = new Date(Date.now() + 48 * 60 * 60 * 1000);
+          return target.getTime() < minAllowed.getTime();
+        }
+
+        function getRecommendedFormat(creationId, servings) {
+          if (creationId === "coffret-prestige") {
+            const pieces = servings * 6;
+            const trays = Math.max(2, Math.ceil(pieces / 36));
+            return `${trays} plateaux ardoise — ${pieces} pièces (${servings} convives)`;
+          }
+          if (servings <= 16) return `1 étage Ø18 cm — idéal pour ${servings} invités`;
+          if (servings <= 34) return `2 étages Ø18/24 cm — idéal pour ${servings} invités`;
+          if (servings <= 64) return `3 étages Ø16/22/28 cm — idéal pour ${servings} invités`;
+          return `Pièce d’exception 4 étages — idéal pour ${servings} invités`;
+        }
+
+        function getCreation(id) {
+          return CREATIONS.find((c) => c.id === id) || CREATIONS[0];
+        }
+        function getFlavor(id) {
+          return FLAVORS.find((f) => f.id === id) || FLAVORS[0];
+        }
+        function getFinish(id) {
+          return FINISHES.find((f) => f.id === id) || FINISHES[0];
+        }
+        function getDelivery(id) {
+          return DELIVERIES.find((d) => d.id === id) || DELIVERIES[0];
+        }
+
+        /* =================================================================
+           3. Application State
+           ================================================================= */
+        const state = {
+          creationId: "or-noir",
+          servings: 24,
+          flavorId: "chocolat",
+          finishId: "or",
+          deliveryId: "retrait",
+          date: getDefaultDateString(5),
+          customerName: "",
+          showSliceView: false,
+          activeHotspot: null,
+          drawerStep: 1,
+        };
+
+        function computeTotal() {
+          const creation = getCreation(state.creationId);
+          const finish = getFinish(state.finishId);
+          const delivery = getDelivery(state.deliveryId);
+          return creation.pricePerUnit * state.servings + finish.price + delivery.price;
+        }
+
+        function buildWhatsAppMessage() {
+          const creation = getCreation(state.creationId);
+          const flavor = getFlavor(state.flavorId);
+          const finish = getFinish(state.finishId);
+          const delivery = getDelivery(state.deliveryId);
+          const total = computeTotal();
+          const name = state.customerName.trim() || "Client";
+          const unitWord = creation.id === "coffret-prestige" ? "convives" : "parts";
+          const urgentTag = isUnder48h(state.date) ? " (demande express < 48h)" : "";
+
+          return [
+            `Bonjour Maison Éclat,`,
+            ``,
+            `Je souhaite réserver une création sur-mesure :`,
+            `• Création : ${creation.name} (${creation.shortModel})`,
+            `• Format : ${state.servings} ${unitWord} — ${getRecommendedFormat(creation.id, state.servings)}`,
+            `• Parfum : ${flavor.label}`,
+            `• Finition : ${finish.label} (${finish.note})`,
+            `• Logistique : ${delivery.label} (${delivery.price === 0 ? "0 €" : `+${delivery.price} €`})`,
+            `• Date souhaitée : ${formatDateFR(state.date)}${urgentTag}`,
+            `• Total estimé : ${formatEuro(total)} TTC`,
+            ``,
+            `Prénom : ${name}`,
+            `Merci de me confirmer la disponibilité de l'atelier.`,
+          ].join("\n");
+        }
+
+        /* =================================================================
+           4. DOM References
+           ================================================================= */
+        const root = document.documentElement;
+        const header = document.getElementById("site-header");
+        const heroIndex = document.getElementById("hero-index");
+        const heroCategory = document.getElementById("hero-category");
+        const heroTitle = document.getElementById("hero-title");
+        const heroSubtitle = document.getElementById("hero-subtitle");
+        const heroPrice = document.getElementById("hero-price");
+        const heroPriceNote = document.getElementById("hero-price-note");
+        const heroImage = document.getElementById("hero-image");
+        const heroStageFrame = document.getElementById("hero-stage-frame");
+        const hotspotLayer = document.getElementById("hotspot-layer");
+
+        const collectionGrid = document.getElementById("collection-grid");
+        const modelChoices = document.getElementById("model-choices");
+        const flavorChoices = document.getElementById("flavor-choices");
+        const finishChoices = document.getElementById("finish-choices");
+        const deliveryChoices = document.getElementById("delivery-choices");
+
+        const previewFrame = document.getElementById("config-preview-frame");
+        const previewImg = document.getElementById("config-preview-img");
+        const previewServingsBadge = document.getElementById("preview-servings-badge");
+        const previewModelName = document.getElementById("preview-model-name");
+        const previewAttrs = document.getElementById("preview-attrs");
+        const previewTotal = document.getElementById("preview-total");
+        const formatRecommendation = document.getElementById("format-recommendation");
+        const deliverySummaryLine = document.getElementById("delivery-summary-line");
+        const swatchFlavorDot = document.getElementById("swatch-flavor-dot");
+        const swatchFlavorLabel = document.getElementById("swatch-flavor-label");
+        const viewToggleBtn = document.getElementById("view-toggle-btn");
+
+        const modelUnitPrice = document.getElementById("model-unit-price");
+        const servingsRange = document.getElementById("servings-range");
+        const servingsReadout = document.getElementById("servings-readout");
+        const stepperVal = document.getElementById("stepper-val");
+        const flavorReadout = document.getElementById("flavor-readout");
+        const finishReadout = document.getElementById("finish-readout");
+        const eventDateInput = document.getElementById("event-date");
+        const dateRuleStatus = document.getElementById("date-rule-status");
+        const dateAlert = document.getElementById("date-alert");
+        const configTotalFooter = document.getElementById("config-total-footer");
+
+        const stickyTitle = document.getElementById("sticky-title");
+        const stickyMeta = document.getElementById("sticky-meta");
+        const stickyTotal = document.getElementById("sticky-total");
+
+        const drawerBackdrop = document.getElementById("drawer-backdrop");
+        const orderDrawer = document.getElementById("order-drawer");
+        const drawerStepMeta = document.getElementById("drawer-step-meta");
+        const drawerTitle = document.getElementById("drawer-title");
+        const drawerStep1 = document.getElementById("drawer-step-1");
+        const drawerStep2 = document.getElementById("drawer-step-2");
+        const drawerFootStep1 = document.getElementById("drawer-foot-step-1");
+        const drawerFootStep2 = document.getElementById("drawer-foot-step-2");
+        const drawerThumbImg = document.getElementById("drawer-thumb-img");
+        const drawerModelName = document.getElementById("drawer-model-name");
+        const drawerModelFormat = document.getElementById("drawer-model-format");
+        const recapModel = document.getElementById("recap-model");
+        const recapServings = document.getElementById("recap-servings");
+        const recapFlavor = document.getElementById("recap-flavor");
+        const recapFinish = document.getElementById("recap-finish");
+        const recapDelivery = document.getElementById("recap-delivery");
+        const recapDate = document.getElementById("recap-date");
+        const drawerTotal = document.getElementById("drawer-total");
+        const customerNameInput = document.getElementById("customer-name");
+        const drawerDateInput = document.getElementById("drawer-date");
+        const drawerDateAlert = document.getElementById("drawer-date-alert");
+        const whatsappPreview = document.getElementById("whatsapp-preview");
+        const whatsappSendLink = document.getElementById("whatsapp-send-link");
+        const copyFeedback = document.getElementById("copy-feedback");
+
+        /* =================================================================
+           5. Image Error Resilience
+           ================================================================= */
+        function bindImageFallback(imgEl, containerEl) {
+          imgEl.addEventListener("error", () => {
+            containerEl.classList.add("has-error");
+          });
+          imgEl.addEventListener("load", () => {
+            containerEl.classList.remove("has-error");
+          });
+        }
+        bindImageFallback(heroImage, heroStageFrame);
+        bindImageFallback(previewImg, previewFrame);
+
+        /* =================================================================
+           6. Render Static Control Grids
+           ================================================================= */
+        function renderCollectionCards() {
+          collectionGrid.innerHTML = CREATIONS.map(
+            (c) => `
+              <button
+                type="button"
+                class="creation-card reveal ${c.id === state.creationId ? "active" : ""}"
+                data-select-creation="${c.id}"
+                style="--card-accent: ${c.accent}; --card-accent-rgb: ${c.accentRgb};"
+              >
+                <div class="creation-card-media">
+                  <img src="${c.image}" alt="${c.alt}" referrerpolicy="no-referrer" />
+                </div>
+                <div class="creation-card-body">
+                  <div class="creation-card-meta">
+                    <strong class="tabular">${c.index}.</strong> ${c.themeLabel} · ${c.shortModel}
+                  </div>
+                  <h3 class="creation-card-title">${c.name}</h3>
+                  <div class="creation-card-footer">
+                    <span class="creation-card-price tabular">${formatEuro(c.pricePerUnit)} / ${c.unitLabel}</span>
+                    <span class="creation-card-cta">Découvrir →</span>
+                  </div>
+                </div>
+              </button>
+            `
+          ).join("");
+        }
+
+        function renderConfiguratorChoices() {
+          modelChoices.innerHTML = CREATIONS.map(
+            (c) => `
+              <button type="button" class="choice-btn" data-model="${c.id}">
+                <span class="choice-btn-head">${c.name}</span>
+                <span class="choice-btn-sub tabular">${formatEuro(c.pricePerUnit)} / ${c.unitLabel}</span>
+              </button>
+            `
+          ).join("");
+
+          flavorChoices.innerHTML = FLAVORS.map(
+            (f) => `
+              <button type="button" class="choice-btn" data-flavor="${f.id}">
+                <span class="choice-btn-head">
+                  <span class="swatch-circle" style="background: ${f.swatch};"></span>
+                  <span>${f.label}</span>
+                </span>
+              </button>
+            `
+          ).join("");
+
+          finishChoices.innerHTML = FINISHES.map(
+            (f) => `
+              <button type="button" class="choice-btn" data-finish="${f.id}">
+                <span class="choice-btn-head">${f.label}</span>
+                <span class="choice-btn-sub tabular">${f.note}</span>
+              </button>
+            `
+          ).join("");
+
+          deliveryChoices.innerHTML = DELIVERIES.map(
+            (d) => `
+              <button type="button" class="choice-btn" data-delivery="${d.id}">
+                <span class="choice-btn-head">${d.label}</span>
+                <span class="choice-btn-sub tabular">${d.sub}</span>
+              </button>
+            `
+          ).join("");
+        }
+
+        /* =================================================================
+           7. Interactive Hotspots (Apple-style)
+           ================================================================= */
+        function renderHotspots(creation) {
+          state.activeHotspot = null;
+          hotspotLayer.innerHTML = "";
+
+          creation.hotspots.forEach((spot, idx) => {
+            const pin = document.createElement("button");
+            pin.type = "button";
+            pin.className = "hotspot-pin";
+            pin.style.left = `${spot.x}%`;
+            pin.style.top = `${spot.y}%`;
+            pin.setAttribute("aria-label", `Détail : ${spot.title}`);
+            pin.setAttribute("aria-expanded", "false");
+            pin.innerHTML = "<span>+</span>";
+
+            const card = document.createElement("div");
+            card.className = "hotspot-card";
+            card.setAttribute("role", "tooltip");
+            // Smart edge positioning
+            if (spot.x > 58) {
+              card.style.right = `${Math.max(4, 100 - spot.x - 4)}%`;
+            } else {
+              card.style.left = `${Math.max(4, spot.x - 4)}%`;
+            }
+            if (spot.y > 58) {
+              card.style.bottom = `${Math.max(6, 100 - spot.y + 8)}%`;
+            } else {
+              card.style.top = `${Math.min(72, spot.y + 8)}%`;
+            }
+            card.innerHTML = `
+              <div class="hotspot-card-kicker">${spot.kicker}</div>
+              <h4 class="hotspot-card-title">${spot.title}</h4>
+              <p class="hotspot-card-desc">${spot.desc}</p>
+            `;
+
+            pin.addEventListener("click", (e) => {
+              e.stopPropagation();
+              const isOpen = state.activeHotspot === idx;
+              closeAllHotspots();
+              if (!isOpen) {
+                state.activeHotspot = idx;
+                pin.setAttribute("aria-expanded", "true");
+                card.classList.add("visible");
+              }
+            });
+
+            hotspotLayer.appendChild(pin);
+            hotspotLayer.appendChild(card);
+          });
+        }
+
+        function closeAllHotspots() {
+          state.activeHotspot = null;
+          hotspotLayer.querySelectorAll(".hotspot-pin").forEach((p) => {
+            p.setAttribute("aria-expanded", "false");
+          });
+          hotspotLayer.querySelectorAll(".hotspot-card").forEach((c) => {
+            c.classList.remove("visible");
+          });
+        }
+
+        document.addEventListener("click", (e) => {
+          if (!e.target.closest("#hotspot-layer")) {
+            closeAllHotspots();
+          }
+        });
+
+        /* =================================================================
+           8. Theme & UI Synchronization
+           ================================================================= */
+        function applyCreationTheme(creationId, syncDefaults = false) {
+          const prevId = state.creationId;
+          state.creationId = creationId;
+          const creation = getCreation(creationId);
+
+          if (syncDefaults) {
+            state.flavorId = creation.defaultFlavor;
+            state.finishId = creation.defaultFinish;
+            state.showSliceView = false;
+          }
+
+          // Smooth global CSS custom properties transition
+          root.style.setProperty("--accent", creation.accent);
+          root.style.setProperty("--accent-rgb", creation.accentRgb);
+
+          // Update hero copy
+          heroIndex.textContent = `${creation.index}. ${creation.themeLabel}`;
+          heroCategory.textContent = creation.shortModel;
+          heroTitle.textContent = creation.name;
+          heroSubtitle.textContent = creation.subtitle;
+          heroPrice.textContent = formatEuro(creation.pricePerUnit);
+          heroPriceNote.textContent = `par ${creation.unitLabel} · dès 10 ${creation.unitLabel === "part" ? "parts" : "convives"}`;
+
+          // Cross-fade hero image cleanly
+          if (prevId !== creationId || !heroImage.getAttribute("src")) {
+            heroImage.classList.add("is-swapping");
+            setTimeout(() => {
+              heroImage.src = creation.image;
+              heroImage.alt = creation.alt;
+              heroImage.classList.remove("is-swapping");
+            }, 190);
+          }
+
+          renderHotspots(creation);
+
+          // Active state on switcher & collection cards
+          document.querySelectorAll(".universe-btn").forEach((btn) => {
+            const active = btn.dataset.selectCreation === creationId;
+            btn.classList.toggle("active", active);
+            btn.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          document.querySelectorAll(".creation-card").forEach((card) => {
+            card.classList.toggle("active", card.dataset.selectCreation === creationId);
+          });
+
+          updateUI();
+        }
+
+        function updateUI() {
+          const creation = getCreation(state.creationId);
+          const flavor = getFlavor(state.flavorId);
+          const finish = getFinish(state.finishId);
+          const delivery = getDelivery(state.deliveryId);
+          const total = computeTotal();
+          const unitWord = creation.id === "coffret-prestige" ? "convives" : "parts";
+          const formatText = getRecommendedFormat(creation.id, state.servings);
+          const urgent = isUnder48h(state.date);
+
+          // Active choice buttons
+          modelChoices.querySelectorAll("[data-model]").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.model === state.creationId);
+          });
+          flavorChoices.querySelectorAll("[data-flavor]").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.flavor === state.flavorId);
+          });
+          finishChoices.querySelectorAll("[data-finish]").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.finish === state.finishId);
+          });
+          deliveryChoices.querySelectorAll("[data-delivery]").forEach((btn) => {
+            btn.classList.toggle("active", btn.dataset.delivery === state.deliveryId);
+          });
+
+          // Live preview image (exterior vs cross-section)
+          if (!creation.supportsSliceView) {
+            state.showSliceView = false;
+            viewToggleBtn.style.display = "none";
+          } else {
+            viewToggleBtn.style.display = "inline-flex";
+            viewToggleBtn.textContent = state.showSliceView ? "Voir la pièce" : "Voir la coupe";
+          }
+          const targetPreviewSrc = state.showSliceView ? CROSS_SECTION_IMG : creation.image;
+          if (previewImg.getAttribute("src") !== targetPreviewSrc) {
+            previewImg.src = targetPreviewSrc;
+            previewImg.alt = state.showSliceView
+              ? `Coupe intérieure — ${creation.name}`
+              : creation.alt;
+          }
+
+          previewServingsBadge.textContent = `${state.servings} ${unitWord}`;
+          previewModelName.textContent = creation.name;
+          previewAttrs.textContent = `${flavor.label} · ${finish.label}`;
+          previewTotal.textContent = formatEuro(total);
+          formatRecommendation.textContent = formatText;
+          deliverySummaryLine.textContent = `${delivery.label} (${delivery.price === 0 ? "0 €" : `+${delivery.price} €`})`;
+          swatchFlavorDot.style.background = flavor.swatch;
+          swatchFlavorLabel.textContent = flavor.label;
+
+          // Control readouts
+          modelUnitPrice.textContent = `${formatEuro(creation.pricePerUnit)} / ${creation.unitLabel}`;
+          servingsRange.value = String(state.servings);
+          servingsReadout.textContent = `${state.servings} ${unitWord}`;
+          stepperVal.textContent = String(state.servings);
+          flavorReadout.textContent = flavor.label;
+          finishReadout.textContent = `${finish.label} (${finish.note})`;
+          configTotalFooter.textContent = formatEuro(total);
+
+          // Date sync & 48h rule
+          if (eventDateInput.value !== state.date) eventDateInput.value = state.date;
+          if (drawerDateInput.value !== state.date) drawerDateInput.value = state.date;
+          dateAlert.classList.toggle("visible", urgent);
+          drawerDateAlert.classList.toggle("visible", urgent);
+          dateRuleStatus.textContent = urgent ? "Moins de 48h" : "Délai 48h respecté";
+          dateRuleStatus.style.color = urgent ? "var(--warn)" : "var(--accent)";
+
+          // Sticky bottom bar
+          stickyTitle.textContent = creation.name;
+          stickyMeta.textContent = `${state.servings} ${unitWord} · ${flavor.label} · ${delivery.price === 0 ? "Retrait 0 €" : "Livraison +15 €"}`;
+          stickyTotal.textContent = formatEuro(total);
+
+          // Drawer recap
+          drawerThumbImg.src = creation.image;
+          drawerModelName.textContent = creation.name;
+          drawerModelFormat.textContent = formatText;
+          recapModel.textContent = creation.shortModel;
+          recapServings.textContent = `${state.servings} ${unitWord}`;
+          recapFlavor.textContent = flavor.label;
+          recapFinish.textContent = `${finish.label} (${finish.note})`;
+          recapDelivery.textContent = `${delivery.label} (${delivery.price === 0 ? "0 €" : `+${delivery.price} €`})`;
+          recapDate.textContent = formatDateFR(state.date);
+          drawerTotal.textContent = formatEuro(total);
+
+          // WhatsApp message & link
+          const message = buildWhatsAppMessage();
+          whatsappPreview.textContent = message;
+          whatsappSendLink.href = `https://wa.me/33600000000?text=${encodeURIComponent(message)}`;
+        }
+
+        /* =================================================================
+           9. 3D Mouse Tilt on Hero Stage (compositor only)
+           ================================================================= */
+        const stagePerspective = document.getElementById("stage-perspective");
+        const productStage = document.getElementById("product-stage");
+        const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        if (!prefersReducedMotion && stagePerspective && productStage) {
+          stagePerspective.addEventListener("mousemove", (e) => {
+            const rect = stagePerspective.getBoundingClientRect();
+            const px = (e.clientX - rect.left) / rect.width;
+            const py = (e.clientY - rect.top) / rect.height;
+            const rotateY = (px - 0.5) * 9;
+            const rotateX = (0.5 - py) * 7;
+
+            productStage.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+            productStage.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
+            productStage.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
+          });
+
+          stagePerspective.addEventListener("mouseleave", () => {
+            productStage.style.transform = "rotateX(0deg) rotateY(0deg)";
+          });
+        }
+
+        /* =================================================================
+           10. Drawer Controls (2 Steps)
+           ================================================================= */
+        function setDrawerStep(step) {
+          state.drawerStep = step;
+          drawerStepMeta.textContent = `Étape ${step} sur 2`;
+          drawerTitle.textContent = step === 1 ? "Votre création" : "Envoi WhatsApp";
+          drawerStep1.classList.toggle("active", step === 1);
+          drawerStep2.classList.toggle("active", step === 2);
+          drawerFootStep1.style.display = step === 1 ? "block" : "none";
+          drawerFootStep2.style.display = step === 2 ? "flex" : "none";
+          copyFeedback.textContent = "";
+          if (step === 2) {
+            setTimeout(() => customerNameInput.focus(), 180);
+          }
+        }
+
+        function openDrawer() {
+          setDrawerStep(1);
+          updateUI();
+          drawerBackdrop.classList.add("open");
+          orderDrawer.classList.add("open");
+          drawerBackdrop.setAttribute("aria-hidden", "false");
+          orderDrawer.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeDrawer() {
+          drawerBackdrop.classList.remove("open");
+          orderDrawer.classList.remove("open");
+          drawerBackdrop.setAttribute("aria-hidden", "true");
+          orderDrawer.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = "";
+        }
+
+        document.querySelectorAll("[data-open-drawer]").forEach((btn) => {
+          btn.addEventListener("click", openDrawer);
+        });
+        document.getElementById("drawer-close").addEventListener("click", closeDrawer);
+        drawerBackdrop.addEventListener("click", closeDrawer);
+        document.getElementById("btn-to-step-2").addEventListener("click", () => setDrawerStep(2));
+        document.getElementById("btn-back-step-1").addEventListener("click", () => setDrawerStep(1));
+
+        document.getElementById("btn-copy-message").addEventListener("click", () => {
+          const msg = buildWhatsAppMessage();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(msg).then(
+              () => {
+                copyFeedback.textContent = "Message copié dans le presse-papiers.";
+              },
+              () => {
+                copyFeedback.textContent = "Impossible de copier automatiquement.";
+              }
+            );
+          } else {
+            copyFeedback.textContent = "Message prêt à être envoyé sur WhatsApp.";
+          }
+        });
+
+        /* =================================================================
+           11. Event Binding
+           ================================================================= */
+        // Switch creations from hero tabs or collection cards
+        document.addEventListener("click", (e) => {
+          const trigger = e.target.closest("[data-select-creation]");
+          if (trigger) {
+            const id = trigger.dataset.selectCreation;
+            applyCreationTheme(id, true);
+            if (trigger.classList.contains("creation-card")) {
+              document.getElementById("configurateur").scrollIntoView({ behavior: "smooth" });
+            }
+          }
+        });
+
+        // Configurator clicks
+        modelChoices.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-model]");
+          if (btn) applyCreationTheme(btn.dataset.model, true);
+        });
+
+        flavorChoices.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-flavor]");
+          if (btn) {
+            state.flavorId = btn.dataset.flavor;
+            updateUI();
+          }
+        });
+
+        finishChoices.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-finish]");
+          if (btn) {
+            state.finishId = btn.dataset.finish;
+            updateUI();
+          }
+        });
+
+        deliveryChoices.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-delivery]");
+          if (btn) {
+            state.deliveryId = btn.dataset.delivery;
+            updateUI();
+          }
+        });
+
+        // Stepper & Range slider
+        function setServings(val) {
+          state.servings = Math.max(10, Math.min(100, val));
+          updateUI();
+        }
+        document.getElementById("stepper-minus").addEventListener("click", () => setServings(state.servings - 2));
+        document.getElementById("stepper-plus").addEventListener("click", () => setServings(state.servings + 2));
+        servingsRange.addEventListener("input", (e) => setServings(Number(e.target.value)));
+
+        // Cross-section toggle
+        viewToggleBtn.addEventListener("click", () => {
+          state.showSliceView = !state.showSliceView;
+          updateUI();
+        });
+
+        // Date sync & customer name
+        eventDateInput.addEventListener("change", (e) => {
+          state.date = e.target.value;
+          updateUI();
+        });
+        drawerDateInput.addEventListener("change", (e) => {
+          state.date = e.target.value;
+          updateUI();
+        });
+        customerNameInput.addEventListener("input", (e) => {
+          state.customerName = e.target.value;
+          updateUI();
+        });
+
+        // Mobile menu
+        const menuToggle = document.getElementById("menu-toggle");
+        const mobileNav = document.getElementById("mobile-nav");
+        menuToggle.addEventListener("click", () => {
+          const open = mobileNav.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          mobileNav.setAttribute("aria-hidden", open ? "false" : "true");
+        });
+        document.querySelectorAll("[data-close-mobile]").forEach((el) => {
+          el.addEventListener("click", () => {
+            mobileNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            mobileNav.setAttribute("aria-hidden", "true");
+          });
+        });
+
+        // Keyboard Escape handling
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeAllHotspots();
+            if (orderDrawer.classList.contains("open")) closeDrawer();
+            if (mobileNav.classList.contains("open")) {
+              mobileNav.classList.remove("open");
+              menuToggle.setAttribute("aria-expanded", "false");
+            }
+          }
+        });
+
+        /* =================================================================
+           12. Scroll Header Glass + Parallax + IntersectionObserver
+           ================================================================= */
+        const atelierImg = document.getElementById("atelier-parallax-img");
+        let ticking = false;
+
+        function onScroll() {
+          if (!ticking) {
+            window.requestAnimationFrame(() => {
+              header.classList.toggle("scrolled", window.scrollY > 24);
+              if (!prefersReducedMotion && atelierImg) {
+                const rect = atelierImg.parentElement.getBoundingClientRect();
+                const progress = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+                const clamped = Math.max(0, Math.min(1, progress));
+                const shift = -6 + clamped * 12;
+                atelierImg.style.transform = `translateY(${shift.toFixed(2)}%)`;
+              }
+              ticking = false;
+            });
+            ticking = true;
+          }
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+
+        function animateCounter(el) {
+          const target = Number(el.dataset.counter);
+          if (!target) return;
+          if (prefersReducedMotion) {
+            el.textContent = String(target);
+            return;
+          }
+          const duration = 900;
+          const start = performance.now();
+          function step(now) {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+
+        function initObservers() {
+          const reveals = document.querySelectorAll(".reveal");
+          if (!("IntersectionObserver" in window)) {
+            reveals.forEach((el) => el.classList.add("in-view"));
+            document.querySelectorAll("[data-counter]").forEach((el) => {
+              el.textContent = el.dataset.counter;
+            });
+            return;
+          }
+
+          const revealObserver = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("in-view");
+                  entry.target.querySelectorAll("[data-counter]").forEach(animateCounter);
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.16, rootMargin: "0px 0px -40px 0px" }
+          );
+
+          reveals.forEach((el) => revealObserver.observe(el));
+        }
+
+        /* =================================================================
+           13. Boot
+           ================================================================= */
+        renderCollectionCards();
+        renderConfiguratorChoices();
+        applyCreationTheme("or-noir", true);
+        onScroll();
+        initObservers();
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "MAISON ÉCLAT — Créations & Événements",
+  "description": "Maison de haute pâtisserie et traiteur événementiel sur-mesure à Lyon. Configurateur de créations signatures et commande rapide via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
